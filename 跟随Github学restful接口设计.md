@@ -65,7 +65,7 @@ https://developer.github.com/v3/repos/#create-a-repository-for-the-authenticated
 
 于是有了下面的
 
-![GITHUB](https://raw.githubusercontent.com/wiki/Luomusha/blog/GITHUB.png)
+![GITHUB](assets/GITHUB.png)
 
 上图为不全面总结，只为说明举例。
 

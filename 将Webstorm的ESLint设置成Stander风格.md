@@ -12,7 +12,7 @@ Continuation indent  =  2
 ## 2.点击右上角的Set from... => PreDefined Style => Javascript Standard Style
 
 
-![standard.png](https://github.com/Luomusha/blog/blob/master/assets/standard.png)
+![standard.png](assets/standard.png)
 
 
 ## 3.修改html缩进 Code Style=>HTML=>Tabs and Indents
@@ -24,7 +24,7 @@ Continuation indent  =  2
 找到Do not indent children of:
 
 
-![vue-indent.png](https://github.com/Luomusha/blog/blob/master/assets/vue-indent.png)
+![vue-indent.png](assets/vue-indent.png)
 
 添加script
 

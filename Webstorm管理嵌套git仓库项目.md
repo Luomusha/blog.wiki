@@ -19,7 +19,7 @@ Framework下属：
 
 这时候我们打开webstorm的Version Control面板就会混乱不堪。
 
-![moti_repo.png](https://github.com/Luomusha/blog/blob/master/assets/moti_repo.png)
+![multi_repo.png](assets/multi_repo.png)
 
 通常情况下，我们按照各个人员的分工，通常只会对应某一个工程。比如开发人员小朱，在日常开发中只会修改提交ModuleA子模块。
 这样其他仓库的改动不需要了解，也不需要追踪。
@@ -27,7 +27,7 @@ Framework下属：
 所以我们可以如下改动：
 
 
-![resp_setting.png](https://github.com/Luomusha/blog/blob/master/assets/resp_setting.png)
+![resp_setting.png](assets/resp_setting.png)
 
 在Webstorm的Version Control界面用‘-’按钮移除追踪的git仓库。
 这一步是可以改回来的。不用担心，因为子工程Git仓库一直都存在，只是Webstorm中忽略掉而已。

@@ -83,4 +83,95 @@ UNIQLO and GU store staff post their outfits everyday, so check out the latest l
 
 发现规律，爬虫后请求的网站页面，description没有显示。
 
-解决方案讨论中。
+调整请求发现规律。请求代码如下：
+
+```typescript
+
+const puppeteer = require('puppeteer');
+
+(async () => {
+    const browser = await puppeteer.launch({
+        product: "chrome",
+        executablePath: '/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome',
+        defaultViewport: {width: 1400, height: 1400}
+    });
+
+    async function load(url: string, index) {
+        const page = await browser.newPage();
+        page.on("load", () => console.log(index, "@@@load@@@@"))
+        page.on("requestfinished", (request) => {
+            if (request.headers().accept && request.url().search("hashtag") > 0) {
+                console.log(index, "@@@requestfinished@@@@", request.url())
+            }
+        })
+        await page.goto('https://www.stylehint.com/' + url);
+        const main = page.mainFrame();
+        const text = await main.$eval('head>meta[name=description]', element => element.content);
+
+        console.log(index, url, text.search("#") > 0 ? "有" : "没有");
+
+    }
+
+    for (let i = 0; i < 10; i++) {
+        console.log("***********************************************")
+        await load("us/en", i)
+    }
+
+    await browser.close();
+})();
+
+```
+
+
+请求结果
+
+```
+***********************************************
+0 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843255690
+0 @@@load@@@@
+0 us/en 有
+***********************************************
+1 @@@load@@@@
+1 us/en 没有
+***********************************************
+1 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843274547
+2 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843275237
+2 @@@load@@@@
+2 us/en 有
+***********************************************
+3 @@@load@@@@
+3 us/en 没有
+***********************************************
+3 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843276556
+4 @@@load@@@@
+4 us/en 没有
+***********************************************
+4 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843277373
+5 @@@load@@@@
+5 us/en 没有
+***********************************************
+5 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843278055
+6 @@@load@@@@
+6 us/en 没有
+***********************************************
+6 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843278726
+7 @@@load@@@@
+7 us/en 没有
+***********************************************
+7 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843279492
+8 @@@load@@@@
+8 us/en 没有
+***********************************************
+8 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843280283
+9 @@@load@@@@
+9 us/en 没有
+
+```
+
+请求结果说明：
+数字是请求序号。代表是第几次请求打的日志。
+***分隔符代表一次请求开启。
+@@@requestfinished@@@@代表请求接口响应。
+@@@load@@@@代表load事件发出。
+
+从中寻找出规律，请求的hashtag数据的响应在load事件前发出，就能获取到。反之就获取不到。

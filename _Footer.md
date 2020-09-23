@@ -1,4 +1,5 @@
 祝传鹏
 
-寻求兼职。
-Looking for a job.
+资深程序，寻求兼职。
+
+Looking for a part time job.

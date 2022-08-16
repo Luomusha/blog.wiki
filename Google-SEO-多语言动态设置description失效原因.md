@@ -18,7 +18,7 @@
  - 网站采用nextjs渲染
  - 网站有国际化。国际化路径为/us/en,/jp/ja这样的路径设计
  - 网站的description为动态设置。“You can search for , , , , , and more UNIQLO and GU store staff post their outfits everyday”，其中逗号部分是动态设置的，从api获取的关键词，拼成的一句话。其他语言同理。
- - SEO问题表现为，分别设置google搜索日语和英语，其中一个有，一个没有。如英文的description有“You can search for #stylehintpartner, #uniqlo_newarrivals, #womensfashion, ...”日语没有“ 、、、、など最新トレンドから着こなしを発見することができます。”，或者反过来日语有英语没有。
+ - SEO问题表现为，分别设置google搜索日语和英语，其中一个有，一个没有。如英文的description有“You can search for #xxxpartner, #xxx_newarrivals, #womensfashion, ...”日语没有“ 、、、、など最新トレンドから着こなしを発見することができます。”，或者反过来日语有英语没有。
 
 ## 问题排查
 
@@ -60,10 +60,10 @@ const puppeteer = require('puppeteer');
 打印出结果
 
 ```
-StyleHint is an app that helps you discover trends from around the world. 
-You can search for #stylehintpartner, #uniqlo_newarrivals, #womensfashion, #denimstyle, #usa, and more
+Xxx is an app that helps you discover trends from around the world. 
+You can search for #xxxpartner, #uniqlo_newarrivals, #womensfashion, #denimstyle, #usa, and more
 UNIQLO and GU store staff post their outfits everyday, so check out the latest looks and perennial styles you love. 
-StyleHint（スタイルヒント）は、世界中の着こなし・コーディネートを検索でき、あなたの新しいスタイルが発見できるサイトです。
+Xxx（スタイルヒント）は、世界中の着こなし・コーディネートを検索でき、あなたの新しいスタイルが発見できるサイトです。
 、、、、など最新トレンドから着こなしを発見することができます。
 ユニクロ、ジーユーのショップスタッフが着こなしを日々投稿。気になるあの人の着こなしをチェックしよう！
 
@@ -72,10 +72,10 @@ StyleHint（スタイルヒント）は、世界中の着こなし・コーデ�
 调换请求日语和英语网站顺序，请求结果：
 
 ```
-StyleHint（スタイルヒント）は、世界中の着こなし・コーディネートを検索でき、あなたの新しいスタイルが発見できるサイトです。
+Xxx（スタイルヒント）は、世界中の着こなし・コーディネートを検索でき、あなたの新しいスタイルが発見できるサイトです。
 #uniqlou_mystyle、#スウェット着回しリレー、#コーデュロイ、#ストレートワークパンツ、#ビットローファーなど最新トレンドから着こなしを発見することができます。
 ユニクロ、ジーユーのショップスタッフが着こなしを日々投稿。気になるあの人の着こなしをチェックしよう！
-StyleHint is an app that helps you discover trends from around the world. 
+Xxx is an app that helps you discover trends from around the world. 
 You can search for , , , , , and more
 UNIQLO and GU store staff post their outfits everyday, so check out the latest looks and perennial styles you love. 
 

@@ -104,7 +104,7 @@ const puppeteer = require('puppeteer');
                 console.log(index, "@@@requestfinished@@@@", request.url())
             }
         })
-        await page.goto('https://www.stylehint.com/' + url);
+        await page.goto('https://www.xxx.com/' + url);
         const main = page.mainFrame();
         const text = await main.$eval('head>meta[name=description]', element => element.content);
 
@@ -127,42 +127,42 @@ const puppeteer = require('puppeteer');
 
 ```
 ***********************************************
-0 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843255690
+0 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843255690
 0 @@@load@@@@
 0 us/en 有
 ***********************************************
 1 @@@load@@@@
 1 us/en 没有
 ***********************************************
-1 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843274547
-2 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843275237
+1 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843274547
+2 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843275237
 2 @@@load@@@@
 2 us/en 有
 ***********************************************
 3 @@@load@@@@
 3 us/en 没有
 ***********************************************
-3 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843276556
+3 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843276556
 4 @@@load@@@@
 4 us/en 没有
 ***********************************************
-4 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843277373
+4 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843277373
 5 @@@load@@@@
 5 us/en 没有
 ***********************************************
-5 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843278055
+5 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843278055
 6 @@@load@@@@
 6 us/en 没有
 ***********************************************
-6 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843278726
+6 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843278726
 7 @@@load@@@@
 7 us/en 没有
 ***********************************************
-7 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843279492
+7 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843279492
 8 @@@load@@@@
 8 us/en 没有
 ***********************************************
-8 @@@requestfinished@@@@ https://www.stylehint.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843280283
+8 @@@requestfinished@@@@ https://www.xxx.com/v1/jp/hashtag?result_limit=20&page=1&ie_cache_fix=1600843280283
 9 @@@load@@@@
 9 us/en 没有
 

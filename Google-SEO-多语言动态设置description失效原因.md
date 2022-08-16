@@ -4,7 +4,7 @@
 
 ## 背景
 
-曾有幸参与了[Stylehint](https://www.stylehint.com)的网站建设和SEO工作。
+曾有幸参与了x的网站建设和SEO工作。
 网站上线后流量顺利逐步提升。
 
 有一天忽然出现了这样一个奇怪的SEO问题，搜索引擎爬取到的网站信息，缺失了动态字段。
@@ -40,13 +40,13 @@ const puppeteer = require('puppeteer');
     });
     
     const page = await browser.newPage();
-    await page.goto('https://www.stylehint.com/us/en');
+    await page.goto('https://www.xxx.com/us/en');
     const main = page.mainFrame();
     const text = await main.$eval('head>meta[name=description]', element => element.content);
     console.log(text);
 
     const page2 = await browser.newPage();
-    await page2.goto('https://www.stylehint.com/jp/ja');
+    await page2.goto('https://www.xxx.com/jp/ja');
     const main2 = page2.mainFrame();
     const text2 = await main2.$eval('head>meta[name=description]', element => element.content);
     console.log(text2);
